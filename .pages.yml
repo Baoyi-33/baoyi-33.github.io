@@ -1,0 +1,27 @@
+media:
+  input: images/diary
+  output: /images/diary
+content:
+  - name: little_world
+    label: 小狗世界 · 发布动态
+    type: file
+    path: little-world.json
+    fields:
+      - name: posts
+        label: 动态列表
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 标题, type: string, required: true }
+          - { name: date, label: 日期, type: date, required: true }
+          - name: category
+            label: 分类
+            type: select
+            options:
+              values: [Dog, Kitchen]
+            required: true
+          - { name: text, label: 文字, type: text }
+          - name: photos
+            label: 照片
+            type: image
+            list: true
