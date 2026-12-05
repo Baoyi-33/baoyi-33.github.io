@@ -3,7 +3,7 @@ media:
   output: /images/diary
 content:
   - name: little_world
-    label: 小狗世界 · 发布动态
+    label: 小狗与美食 · 发布动态
     type: file
     path: little-world.json
     fields:
@@ -12,7 +12,7 @@ content:
         type: object
         list: true
         fields:
-          - { name: title, label: 标题, type: string, required: true }
+          - { name: title, label: 标题（选填）, type: string }
           - { name: date, label: 日期, type: date, required: true }
           - name: category
             label: 分类
@@ -25,3 +25,29 @@ content:
             label: 照片
             type: image
             list: true
+  - name: artist_content
+    label: 专业网站 · 内容管理
+    type: file
+    path: artist-content.json
+    fields:
+      - name: events
+        label: 音乐会与历史演出
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 演出名称, type: string, required: true }
+          - { name: date, label: 演出日期, type: date, required: true }
+          - { name: time, label: 时间, type: string }
+          - { name: venue, label: 地点, type: string }
+          - { name: category, label: 演出类型, type: string }
+          - { name: details, label: 曲目及演出详情, type: text }
+          - { name: url, label: 官方链接, type: string }
+      - name: videos
+        label: 演出视频
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 曲目名称, type: string, required: true }
+          - { name: composer, label: 作曲家, type: string }
+          - { name: url, label: 视频链接, type: string, required: true }
+      - { name: bio, label: 英文个人简介, type: text }
