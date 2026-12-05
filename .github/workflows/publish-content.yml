@@ -1,0 +1,30 @@
+name: Build published content
+on:
+  push:
+    branches: [main, cms-publish-test]
+    paths:
+      - 'content/**'
+      - 'little-world.json'
+      - 'artist-content.json'
+      - 'scripts/build_content.py'
+      - '.github/workflows/publish-content.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-content-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build_content.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add little-world-published.json artist-content-published.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Build published content"
+            git push
+          fi
