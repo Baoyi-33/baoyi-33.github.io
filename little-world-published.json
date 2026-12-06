@@ -1,13 +1,6 @@
 {
   "posts": [
     {
-      "date": "2026-12-05",
-      "title": "QA TEST ONLY",
-      "text": "Independent post integration test",
-      "photos": [],
-      "category": "Dog"
-    },
-    {
       "title": "半夜制作香香大煎饼 🥞",
       "date": "2026-12-05",
       "category": "Kitchen",
