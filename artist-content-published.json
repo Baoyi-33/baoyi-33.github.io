@@ -22,11 +22,6 @@
       "title": "VPL – Student Performances",
       "venue": "Hume Concert Hall · SFCM",
       "details": "André Messager: Le jour sous le soleil béni"
-    },
-    {
-      "title": "QA TEST ONLY – recital",
-      "date": "2099-01-01",
-      "venue": "Test venue"
     }
   ],
   "videos": [
@@ -34,11 +29,6 @@
       "title": "Le jour sous le soleil béni",
       "composer": "André Messager",
       "url": "https://youtu.be/ndL2OavvUio"
-    },
-    {
-      "title": "QA TEST ONLY – video",
-      "composer": "Test",
-      "url": "https://example.com/qa-only"
     }
   ]
 }
