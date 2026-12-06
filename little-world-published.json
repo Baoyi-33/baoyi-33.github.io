@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "date": "2026-12-05",
+      "title": "爪布奇诺🐾",
+      "photos": [
+        "/images/diary/IMG_5005.jpeg",
+        "/images/diary/IMG_5006.jpeg"
+      ],
+      "category": "Dog"
+    },
+    {
       "title": "半夜制作香香大煎饼 🥞",
       "date": "2026-12-05",
       "category": "Kitchen",
