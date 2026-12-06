@@ -7,9 +7,15 @@ content:
     type: collection
     path: content/dog
     format: json
+    create:
+      label: 发布新动态
+    view:
+      primary: date
+      fields: [date, text]
+      default: { sort: date, order: desc }
     filename: "{year}-{month}-{day}-{hour}-{minute}-{second}.json"
     fields:
-      - { name: date, label: 日期, type: date, required: true }
+      - { name: date, label: 日期, type: date, required: true, options: { format: yyyy-MM-dd } }
       - { name: title, label: 标题（选填）, type: string }
       - { name: text, label: 文字, type: text }
       - { name: photos, label: 照片, type: image, list: true }
@@ -18,9 +24,15 @@ content:
     type: collection
     path: content/kitchen
     format: json
+    create:
+      label: 发布新动态
+    view:
+      primary: date
+      fields: [date, text]
+      default: { sort: date, order: desc }
     filename: "{year}-{month}-{day}-{hour}-{minute}-{second}.json"
     fields:
-      - { name: date, label: 日期, type: date, required: true }
+      - { name: date, label: 日期, type: date, required: true, options: { format: yyyy-MM-dd } }
       - { name: title, label: 标题（选填）, type: string }
       - { name: text, label: 文字, type: text }
       - { name: photos, label: 照片, type: image, list: true }
@@ -32,7 +44,7 @@ content:
     filename: "{year}-{month}-{day}-{hour}-{minute}-{second}.json"
     fields:
       - { name: title, label: 演出名称, type: string, required: true }
-      - { name: date, label: 演出日期, type: date, required: true }
+      - { name: date, label: 演出日期, type: date, required: true, options: { format: yyyy-MM-dd } }
       - { name: time, label: 时间, type: string }
       - { name: venue, label: 地点, type: string }
       - { name: category, label: 演出类型, type: string }
@@ -59,7 +71,7 @@ content:
         list: true
         fields:
           - { name: title, label: 标题（选填）, type: string }
-          - { name: date, label: 日期, type: date, required: true }
+          - { name: date, label: 日期, type: date, required: true, options: { format: yyyy-MM-dd } }
           - name: category
             label: 分类
             type: select
@@ -82,7 +94,7 @@ content:
         list: true
         fields:
           - { name: title, label: 演出名称, type: string, required: true }
-          - { name: date, label: 演出日期, type: date, required: true }
+          - { name: date, label: 演出日期, type: date, required: true, options: { format: yyyy-MM-dd } }
           - { name: time, label: 时间, type: string }
           - { name: venue, label: 地点, type: string }
           - { name: category, label: 演出类型, type: string }
@@ -97,3 +109,7 @@ content:
           - { name: composer, label: 作曲家, type: string }
           - { name: url, label: 视频链接, type: string, required: true }
       - { name: bio, label: 英文个人简介, type: text }
+
+settings:
+  content:
+    merge: true
