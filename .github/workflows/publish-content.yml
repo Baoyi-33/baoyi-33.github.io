@@ -1,0 +1,35 @@
+name: Build published content
+on:
+  push:
+    branches: [main, cms-publish-test]
+    paths:
+      - 'content/**'
+      - 'little-world.json'
+      - 'artist-content.json'
+      - 'scripts/build_content.py'
+      - '.github/workflows/publish-content.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-content-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard FETCH_HEAD
+            python3 scripts/build_content.py
+            git add little-world-published.json artist-content-published.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Build published content"
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit 0; fi
+            sleep 3
+          done
+          exit 1

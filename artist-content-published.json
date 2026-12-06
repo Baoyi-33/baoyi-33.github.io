@@ -1,0 +1,34 @@
+{
+  "bio": "I'm Baoyi Rao, a soprano from Guangzhou, China. I currently study voice at the San Francisco Conservatory of Music. Before coming to the United States, I studied Chinese folk singing. My repertoire includes opera, art songs, and Chinese vocal music.",
+  "events": [
+    {
+      "date": "2026-12-06",
+      "title": "ZhenZhou “Ray” Gong Voice and Collaborative Piano Recital",
+      "time": "2:00 PM",
+      "venue": "Barbro Osher · SFCM",
+      "details": "Featuring Baoyi Rao, soprano",
+      "category": "Student recital · Guest performer",
+      "url": "https://sfcm.edu/"
+    },
+    {
+      "date": "2026-11-03",
+      "title": "Collaborative Piano Department Recital",
+      "time": "7:30 PM",
+      "venue": "Sol Joseph Recital Hall · SFCM",
+      "details": "André Messager: Le jour sous le soleil béni\nDouglas Moore: Willow Song\nAndy Liu, piano"
+    },
+    {
+      "date": "2026-10-21",
+      "title": "VPL – Student Performances",
+      "venue": "Hume Concert Hall · SFCM",
+      "details": "André Messager: Le jour sous le soleil béni"
+    }
+  ],
+  "videos": [
+    {
+      "title": "Le jour sous le soleil béni",
+      "composer": "André Messager",
+      "url": "https://youtu.be/ndL2OavvUio"
+    }
+  ]
+}

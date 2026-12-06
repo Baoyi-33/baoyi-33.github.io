@@ -2,8 +2,66 @@ media:
   input: images/diary
   output: /images/diary
 content:
+  - name: dog_posts
+    label: 发布小狗日常
+    type: collection
+    path: content/dog
+    format: json
+    create:
+      label: 发布新动态
+    view:
+      primary: date
+      fields: [date, text]
+      default: { sort: date, order: desc }
+    filename: "{year}-{month}-{day}-{hour}-{minute}-{second}.json"
+    fields:
+      - { name: date, label: 日期, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: title, label: 标题（选填）, type: string }
+      - { name: text, label: 文字, type: text }
+      - { name: photos, label: 照片, type: image, list: true }
+  - name: kitchen_posts
+    label: 发布美食日常
+    type: collection
+    path: content/kitchen
+    format: json
+    create:
+      label: 发布新动态
+    view:
+      primary: date
+      fields: [date, text]
+      default: { sort: date, order: desc }
+    filename: "{year}-{month}-{day}-{hour}-{minute}-{second}.json"
+    fields:
+      - { name: date, label: 日期, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: title, label: 标题（选填）, type: string }
+      - { name: text, label: 文字, type: text }
+      - { name: photos, label: 照片, type: image, list: true }
+  - name: events
+    label: 添加新音乐会
+    type: collection
+    path: content/events
+    format: json
+    filename: "{year}-{month}-{day}-{hour}-{minute}-{second}.json"
+    fields:
+      - { name: title, label: 演出名称, type: string, required: true }
+      - { name: date, label: 演出日期, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: time, label: 时间, type: string }
+      - { name: venue, label: 地点, type: string }
+      - { name: category, label: 演出类型, type: string }
+      - { name: details, label: 曲目及演出详情, type: text }
+      - { name: url, label: 官方链接, type: string }
+  - name: videos
+    label: 添加演出视频
+    type: collection
+    path: content/videos
+    format: json
+    filename: "{year}-{month}-{day}-{hour}-{minute}-{second}.json"
+    fields:
+      - { name: title, label: 曲目名称, type: string, required: true }
+      - { name: composer, label: 作曲家, type: string }
+      - { name: url, label: 视频链接, type: string, required: true }
   - name: little_world
-    label: 小狗与美食 · 发布动态
+    label: 历史动态档案（旧内容）
     type: file
     path: little-world.json
     fields:
@@ -13,7 +71,7 @@ content:
         list: true
         fields:
           - { name: title, label: 标题（选填）, type: string }
-          - { name: date, label: 日期, type: date, required: true }
+          - { name: date, label: 日期, type: date, required: true, options: { format: yyyy-MM-dd } }
           - name: category
             label: 分类
             type: select
@@ -26,7 +84,7 @@ content:
             type: image
             list: true
   - name: artist_content
-    label: 专业网站 · 内容管理
+    label: 专业网站档案与个人简介
     type: file
     path: artist-content.json
     fields:
@@ -36,7 +94,7 @@ content:
         list: true
         fields:
           - { name: title, label: 演出名称, type: string, required: true }
-          - { name: date, label: 演出日期, type: date, required: true }
+          - { name: date, label: 演出日期, type: date, required: true, options: { format: yyyy-MM-dd } }
           - { name: time, label: 时间, type: string }
           - { name: venue, label: 地点, type: string }
           - { name: category, label: 演出类型, type: string }
@@ -51,3 +109,7 @@ content:
           - { name: composer, label: 作曲家, type: string }
           - { name: url, label: 视频链接, type: string, required: true }
       - { name: bio, label: 英文个人简介, type: text }
+
+settings:
+  content:
+    merge: true

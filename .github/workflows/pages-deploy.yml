@@ -1,0 +1,38 @@
+name: Build and deploy website
+on:
+  push:
+    branches: [main, cms-publish-test]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build_content.py
+      - run: |
+          mkdir -p /tmp/website
+          rsync -a --exclude='.git' --exclude='.github' --exclude='.pages.yml' --exclude='scripts' --exclude='content' ./ /tmp/website/
+          test -s /tmp/website/index.html
+          python3 -m json.tool /tmp/website/little-world-published.json > /dev/null
+          python3 -m json.tool /tmp/website/artist-content-published.json > /dev/null
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/website
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
