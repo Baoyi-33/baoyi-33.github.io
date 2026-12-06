@@ -7,8 +7,7 @@
       "time": "2:00 PM",
       "venue": "Barbro Osher · SFCM",
       "details": "Featuring Baoyi Rao, soprano",
-      "category": "Student recital · Guest performer",
-      "url": "https://sfcm.edu/"
+      "category": "Student recital · Guest performer"
     },
     {
       "date": "2026-11-03",
@@ -22,6 +21,13 @@
       "title": "VPL – Student Performances",
       "venue": "Hume Concert Hall · SFCM",
       "details": "André Messager: Le jour sous le soleil béni"
+    },
+    {
+      "date": "2026-11-01",
+      "title": "AC Chen Recital",
+      "time": "5:00 PM",
+      "category": "Guest performer · Soprano",
+      "details": "Featuring Baoyi Rao, soprano"
     }
   ],
   "videos": [
