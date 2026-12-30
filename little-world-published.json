@@ -18,6 +18,14 @@
       "category": "Dog"
     },
     {
+      "date": "2026-12-30",
+      "text": "Food Food Food",
+      "photos": [
+        "/images/diary/IMG_6029.jpeg"
+      ],
+      "category": "Kitchen"
+    },
+    {
       "date": "2026-12-27",
       "text": "冬至🥟与圣诞🎄",
       "photos": [
